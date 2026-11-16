@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besu vulnerabilities by version</title>
+<meta name="description" content="Look up a Hyperledger Besu version to see which of 40 repository advisories affect it and the first patched release. Counts for all 178 release tags.">
+<link rel="canonical" href="https://scanthechain.com/besu-vulnerabilities-by-version.html">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Besu vulnerabilities by version","datePublished":"2026-11-16","dateModified":"2026-11-16","author":{"@type":"Person","name":"Michael Lip","url":"https://scanthechain.com/about.html","sameAs":["https://zovo.one/about/michael-lip"]},"publisher":{"@type":"Organization","name":"Scan the Chain"},"mainEntityOfPage":"https://scanthechain.com/besu-vulnerabilities-by-version.html","description":"Look up a Hyperledger Besu version to see which of 40 repository advisories affect it and the first patched release. Counts for all 178 release tags."}
+</script>
+<style>
+:root{
+  --ink-0:#0d0d0d; --ink-1:#141414; --ink-2:#1b1b1b;
+  --bone:#e8e4da; --bone-d:#c9c4b6; --mute:#8a8578; --dim:#5c5850;
+  --amber:#d4a24b; --amber-d:#7a5e2b; --amber-bg:rgba(212,162,75,0.07);
+  --rule:#2a2a2a; --rule-2:#3a3a3a;
+  --ff-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ff-serif:'IBM Plex Serif',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ink-0);color:var(--bone);font-family:var(--ff-serif);font-size:16px;line-height:1.65}
+body{overflow-x:hidden}
+a{color:var(--amber);text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tab-bar{display:flex;align-items:center;gap:1.4rem;max-width:1320px;margin:0 auto;padding:1rem 1.5rem;border-bottom:1px solid var(--rule);font-family:var(--ff-mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;flex-wrap:wrap}
+.tab-bar .logo{color:var(--bone);font-weight:600;letter-spacing:0.2em}
+.tab-bar .logo .meta{color:var(--amber);font-size:12px}
+.tab-bar a{color:var(--mute);padding:0.45rem 0}
+.tab-bar a:hover{color:var(--bone)}
+.tab-bar a.active{color:var(--amber);border-bottom:1px solid var(--amber)}
+.tab-bar a.cta{color:var(--ink-0);background:var(--amber);padding:0.35rem 0.8rem}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem 3rem}
+.pagehead{font-family:var(--ff-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.22em;color:var(--mute);margin-bottom:0.6rem}
+.pagehead .he-dot{display:inline-block;width:6px;height:6px;background:var(--amber);margin-right:0.6rem;vertical-align:1px}
+h1{font-family:var(--ff-serif);font-size:2rem;line-height:1.25;color:var(--bone);margin:0 0 0.8rem}
+h2{font-family:var(--ff-mono);font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin:2.4rem 0 0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--rule)}
+h3{font-family:var(--ff-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone);margin:1.6rem 0 0.4rem}
+p{color:var(--bone-d);max-width:72ch;margin:0.7rem 0}
+.byline{font-family:var(--ff-mono);font-size:14px;letter-spacing:0.06em;color:var(--mute);border-left:2px solid var(--amber);padding-left:1rem;margin:1.2rem 0 0;max-width:78ch}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin:1.4rem 0;background:var(--ink-1)}
+.kpi{padding:1rem;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi .value{font-family:var(--ff-mono);font-size:1.6rem;color:var(--amber)}
+.kpi .label{font-family:var(--ff-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:var(--mute);margin-top:0.2rem}
+.kpi .src{font-family:var(--ff-mono);font-size:10px;margin-top:0.3rem}
+.jump{font-family:var(--ff-mono);font-size:12px;color:var(--mute)}
+.lookup-box{border:1px solid var(--rule);background:var(--ink-1);padding:1.2rem;margin:1.4rem 0}
+.lookup-box label{font-family:var(--ff-mono);font-size:12px;color:var(--bone);display:block;margin-bottom:0.4rem}
+.lookup-box input{font-family:var(--ff-mono);font-size:15px;background:var(--ink-2);color:var(--bone);border:1px solid var(--rule-2);padding:0.55rem 0.7rem;width:220px;max-width:100%}
+.lookup-box button{font-family:var(--ff-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;background:var(--amber);color:var(--ink-0);border:0;padding:0.55rem 1rem;cursor:pointer;margin-left:0.5rem}
+.lookup-box button:hover{filter:brightness(1.1)}
+.lookup-result{font-family:var(--ff-mono);font-size:13px;color:var(--bone);margin-top:0.9rem;border-top:1px solid var(--rule);padding-top:0.7rem}
+.sev{display:inline-block;font-family:var(--ff-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;padding:0.1rem 0.45rem;border:1px solid}
+.sev.sev-low{color:#9ab89a;border-color:#3d5340}
+.sev.sev-medium{color:#d8c069;border-color:#6b5c25}
+.sev.sev-high{color:#e0965f;border-color:#6e4526}
+.sev.sev-critical{color:#e08a7a;border-color:#6e352c}
+.scrollx{overflow-x:auto;border:1px solid var(--rule);background:var(--ink-1)}
+table{border-collapse:collapse;width:100%;font-family:var(--ff-mono);font-size:12.5px}
+caption{text-align:left;font-family:var(--ff-mono);font-size:11px;color:var(--mute);padding:0.6rem 0.8rem;letter-spacing:0.08em}
+th{font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);text-align:left;padding:0.6rem 0.8rem;border-bottom:1px solid var(--rule-2);white-space:normal}
+td{padding:0.5rem 0.8rem;border-bottom:1px solid var(--rule);color:var(--bone-d);vertical-align:top}
+tr:hover td{background:var(--amber-bg)}
+td.num{color:var(--bone)}
+.latest td{background:rgba(212,162,75,0.05)}
+details{border:1px solid var(--rule);background:var(--ink-1);margin:0.6rem 0;padding:0.7rem 1rem}
+summary{font-family:var(--ff-mono);font-size:12.5px;color:var(--amber);cursor:pointer}
+.note{border-left:2px solid var(--amber-d);padding-left:1rem;color:var(--mute);font-size:14px}
+.src-line{font-family:var(--ff-mono);font-size:14px;color:var(--mute)}
+code{font-family:var(--ff-mono);font-size:1em}
+footer{border-top:1px solid var(--rule);margin-top:3rem;padding:1.2rem 1.5rem;font-family:var(--ff-mono);font-size:12px;letter-spacing:0.14em;color:var(--mute);max-width:1320px;margin-left:auto;margin-right:auto}
+@media(max-width:640px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi{border-bottom:1px solid var(--rule)}
+  h1{font-size:1.5rem}
+  .tab-bar{gap:0.9rem}
+  .lookup-box input{width:100%;margin-bottom:0.5rem}
+  .lookup-box button{margin-left:0}
+  body{font-size:16px}
+  table{font-size:14px}
+  .kpi .label{font-size:12px}
+  .kpi .src{font-size:12px}
+  th{font-size:12px}
+  caption{font-size:12px}
+  .sev{font-size:12px}
+  .lookup-result,.lookup-box label,.lookup-box button,h2,.pagehead{font-size:14px}
+  th,td{padding:.4rem .5rem}
+  h1,h2,h3{overflow-wrap:anywhere}
+}
+.lookup-result{overflow-wrap:anywhere}
+@media print{
+  :root{--ink-0:#fff;--ink-1:#fff;--ink-2:#fff;--bone:#000;--bone-d:#1a1a1a;--mute:#444;--dim:#444;--amber:#6b4a00;--amber-d:#6b4a00;--amber-bg:transparent;--rule:#999;--rule-2:#999}
+  body{background:#fff;color:#000}
+  .tab-bar,.lookup-box,.jump{display:none}
+  .scrollx{border:0;overflow:visible}
+  table{font-size:9px}
+  td,th{color:#000;border-color:#bbb;overflow-wrap:anywhere}
+  .sev{color:#000 !important;border-color:#000 !important}
+  p{color:#222}
+}
+</style>
+</head>
+<body>
+<nav class="tab-bar" aria-label="Site navigation">
+  <div class="logo">SCAN THE CHAIN <span class="meta">// CONTRACT SECURITY</span></div>
+  <a class="tab-link" href="/">Overview</a>
+  <a class="tab-link" href="about.html">About</a>
+  <a class="tab-link" href="bug-bounty-payout-distribution.html">EV Calc</a>
+  <a class="tab-link" href="bug-bounty-roi-calculator.html">ROI Calc</a>
+  <a class="tab-link" href="defi-bug-bounty-economics.html">Economics</a>
+  <a class="tab-link" href="solidity-compiler-bugs-by-version.html">Solidity Bugs</a>
+  <a class="tab-link" href="vyper-compiler-bugs-by-version.html">Vyper Bugs</a>
+  <a class="tab-link" href="openzeppelin-contracts-vulnerabilities-by-version.html">OpenZeppelin Bugs</a>
+  <a class="tab-link" href="geth-vulnerabilities-by-version.html">Geth Bugs</a>
+  <a class="tab-link active" href="besu-vulnerabilities-by-version.html">Besu Bugs</a>
+</nav>
+<div class="wrap">
+<p class="pagehead"><span class="he-dot"></span>CLIENT SECURITY</p>
+<h1>Besu vulnerabilities by version</h1>
+<p class="byline">By Michael Lip (<a href="about.html">Mike</a>), independent smart contract security researcher. Data fetched 2026-11-16.</p>
+<p>This page maps each published security advisory of the besu-eth/besu repository to the release tags it affects. Type a Besu version to see which advisories affect it and which release first fixed each one.</p>
+
+<section id="lookup">
+<h2>Look up a Besu version</h2>
+<div class="lookup-box">
+  <label for="besu-version">Besu version, for example 26.8.0, v26.10.1 or 22.7.0-RC1</label>
+  <input id="besu-version" type="text" autocomplete="off" spellcheck="false" placeholder="26.8.0">
+  <button id="besu-lookup-go" type="button">Look up</button>
+</div>
+<div id="besu-lookup-result" class="lookup-result" aria-live="polite"></div>
+</section>
+
+<section id="at-a-glance">
+<h2>At a glance</h2>
+<div class="kpi-grid">
+  <div class="kpi"><div class="value">40</div><div class="label">Repository advisories</div><div class="src">besu-eth/besu repository advisories, retrieved 2026-11-16</div></div>
+  <div class="kpi"><div class="value">178</div><div class="label">Releases</div><div class="src">GitHub releases, retrieved 2026-11-16</div></div>
+  <div class="kpi"><div class="value">15</div><div class="label">High severity</div><div class="src">besu-eth/besu repository advisories, retrieved 2026-11-16</div></div>
+  <div class="kpi"><div class="value">1</div><div class="label">Critical severity</div><div class="src">besu-eth/besu repository advisories, retrieved 2026-11-16</div></div>
+</div>
+<p>The newest release is 26.11.0, published 2026-11-02. For 26.11.0 the lookup gives 1 advisory, GHSA-v5gq-r843-8f73, which has no patched version (see the note below). The lookup does not list the other 39 advisories for 26.11.0, because the first patched version of each of them is 26.10.2 or lower.</p>
+</section>
+
+<section id="advisories">
+<h2>All 40 repository advisories</h2>
+<div class="scrollx">
+<table>
+<caption>Repository security advisories of besu-eth/besu (GitHub API), fetched 2026-11-16. Each advisory has one vulnerability entry. Severity is the maintainer severity of the repository record. The range, package name and summary are shown as published. Four summaries end mid-word in the API record (GHSA-pmrq-5v5f-x6mf, GHSA-23rh-rrqg-wq82, GHSA-9w9r-w3rf-j6vj, GHSA-pr92-c4mc-x48r); the advisory link has the full description.</caption>
+<thead><tr><th>Advisory</th><th>Severity</th><th>Published</th><th>Affected versions</th><th>First patched</th><th>CVE</th><th>Package</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-qgfj-mjpc-7w3q">GHSA-qgfj-mjpc-7w3q</a></td><td><span class="sev sev-low">low</span></td><td>2021-01-21</td><td>&lt;= 1.5.0</td><td class="num">1.5.0</td><td>CVE-2021-21369</td><td>(empty name, ecosystem besu)</td><td>Potential DoS in Besu HTTP JSON-RPC API</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-7pg2-p5vj-xp5h">GHSA-7pg2-p5vj-xp5h</a></td><td><span class="sev sev-high">high</span></td><td>2021-12-10</td><td>21.10.0,21.10.1</td><td class="num">21.10.2</td><td>CVE-2021-41272</td><td>org.hyperledger.besu:evm</td><td>SHL, SHR, and SAR operations trigger native exception at key values</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-4456-w38r-m53x">GHSA-4456-w38r-m53x</a></td><td><span class="sev sev-critical">critical</span></td><td>2022-09-23</td><td>22.4.0-RC2,22.4.0,22.4.1,22.4.2,22.4.3,22.4.4,22.7.0,22.7.0-RC1,22.7.0-RC2,22.7.0-RC3,22.7.0-RC4</td><td class="num">22.7.1</td><td>CVE-2022-36025</td><td>org.hyperledger.besu:evm</td><td>Gas allocation error in CALL operations in Besu EVM</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-pmrq-5v5f-x6mf">GHSA-pmrq-5v5f-x6mf</a></td><td><span class="sev sev-high">high</span></td><td>2026-08-10</td><td>&lt;= 26.6.0</td><td class="num">26.6.0</td><td>-</td><td>org.hyperledger.besu/besu</td><td>`CodeDelegationTransactionDecoder.decodeInnerPayload` reads the per-authorisation `chainId` as an unbounded `BigInteger`, but `MainnetTransactionValidator.validateTransactionType` enforces `chainId &lt; 2^256` by **throwing an unchecked `IllegalArgument</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-v5gq-r843-8f73">GHSA-v5gq-r843-8f73</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-08-10</td><td>all</td><td class="num">none listed</td><td>-</td><td>rlpx</td><td>SEC-50 RLPx AES CTR keystream reusage #1315. (Case for private network)</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-65m7-wvhv-9gch">GHSA-65m7-wvhv-9gch</a></td><td><span class="sev sev-low">low</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>AbstractPrecompiledContract's shared result cache keys entries by a 32-bit Arrays.hashCode(), allowing an attacker to force cache-entry collisions between distinct inputs</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-j2cm-8hc2-6975">GHSA-j2cm-8hc2-6975</a></td><td><span class="sev sev-high">high</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>MainnetTransactionProcessor applies SELFDESTRUCT markers from the initial frame even when the transaction fails, leaking account deletion past EIP-6780 semantics</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-qhrf-865g-38rh">GHSA-qhrf-865g-38rh</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>FutureMessageBuffer bounds buffered future-height BFT messages only by count, not by byte size, allowing memory exhaustion via oversized proposals</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-m2pj-j62h-7jwm">GHSA-m2pj-j62h-7jwm</a></td><td><span class="sev sev-high">high</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>Per-transaction O(N^2) HashDoS via hash-bucket collisions in EVM warm-access and EIP-1153 transient-storage tracking</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-ffqr-pj4h-xq37">GHSA-ffqr-pj4h-xq37</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>eth_subscribe over WebSocket allows unbounded subscription creation, growing SubscriptionManager's in-memory state without limit</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-j2j5-x2rr-cv75">GHSA-j2j5-x2rr-cv75</a></td><td><span class="sev sev-high">high</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>A single devp2p peer can drive unbounded block-fetch work via repeated NEW_BLOCK_HASHES/NEW_BLOCK announcements for the same block number</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-mqqm-3pp2-ff8j">GHSA-mqqm-3pp2-ff8j</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>Missing requestsHash presence check allows a post-Prague block header to omit the EIP-7685 requestsHash field</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-vff7-xxjc-rccp">GHSA-vff7-xxjc-rccp</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-08-14</td><td>&lt; 26.7.1</td><td class="num">26.7.1</td><td>-</td><td>org.hyperledger.besu/besu</td><td>`FilterRepository` stores all installed log/block/pending-tx filters in an unbounded `ConcurrentHashMap`</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-p4h2-gvh4-pv6j">GHSA-p4h2-gvh4-pv6j</a></td><td><span class="sev sev-high">high</span></td><td>2026-09-26</td><td>&gt;= 24.5.2</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Shanghai-enabled QBFT lets one Byzantine validator mint native currency through unvalidated withdrawals</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-f429-4669-7rpx">GHSA-f429-4669-7rpx</a></td><td><span class="sev sev-high">high</span></td><td>2026-09-26</td><td>&lt; 26.8.1</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Engine API JWT secret exposed in application logs when ephemeral key file cannot be written</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-p6f8-q9mp-7mj9">GHSA-p6f8-q9mp-7mj9</a></td><td><span class="sev sev-high">high</span></td><td>2026-09-26</td><td>&lt; 26.8.1</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Log filter and subscription address lists are unbounded and matched linearly on the block-import thread, allowing unauthenticated callers to stall block production</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-g499-x5x3-8gjj">GHSA-g499-x5x3-8gjj</a></td><td><span class="sev sev-low">low</span></td><td>2026-09-26</td><td>&lt;= 26.8.0</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>GraphQL logs(filter) accepts an unbounded block range (sibling of GHSA-8g2r-qvch-4c9j)</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-hmg2-5mmq-gv7c">GHSA-hmg2-5mmq-gv7c</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-09-26</td><td>&gt;= 25.7.0, &lt; 26.8.1</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>EIP-7825 per-block transaction gas cap compared as signed long — gas=2^63 transactions bypass pool validation and gossip to peers</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-jxwx-rxf9-pg2g">GHSA-jxwx-rxf9-pg2g</a></td><td><span class="sev sev-high">high</span></td><td>2026-09-26</td><td>&lt; 26.8.1</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>JWT algorithm confusion allows token forgery when HMAC algorithm is used with a public key file</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-xw6x-9526-6w9r">GHSA-xw6x-9526-6w9r</a></td><td><span class="sev sev-high">high</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Besu's DiscV4 UDP discovery remote DoS</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-23rh-rrqg-wq82">GHSA-23rh-rrqg-wq82</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>`QbftRoundChangeManager.roundChangeCache` is keyed by `ConsensusRoundIdentifier` (sequence + round number) and `RoundChangePayloadValidator` only requires `targetRound &gt; 0` — there is no upper bound. A single misbehaving validator can flood `RoundC</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-pcv4-pxhv-99m7">GHSA-pcv4-pxhv-99m7</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Besu nodes with the snap server enabled schedule an unbounded native thread per inbound snap/1 GET request, letting a single peer exhaust thread capacity</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-6r9q-wjp4-34gh">GHSA-6r9q-wjp4-34gh</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Pre-STATUS RLPx connections are excluded from --max-peers accounting, letting a peer hold unbounded connections via distinct node identities</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-9w9r-w3rf-j6vj">GHSA-9w9r-w3rf-j6vj</a></td><td><span class="sev sev-high">high</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>`eth_getLogs` enforces an `--rpc-max-logs-range` block-range cap, but the same protection is missing from the filter-based path. An unauthenticated caller can install a filter via `eth_newFilter` with `fromBlock: "0x0", toBlock: "latest"`, then poll </td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-4776-8c3f-fx7g">GHSA-4776-8c3f-fx7g</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Besu ≤26.7.0 — operator-reachable DoS via debug_traceCall (OOM → consensus drop)</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-8g2r-qvch-4c9j">GHSA-8g2r-qvch-4c9j</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>GraphQL blocks(from, to) range query has no cap on range span or clamp to the chain head, letting a single client exhaust request-handling capacity</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-rw6m-h55m-hggm">GHSA-rw6m-h55m-hggm</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.8.0</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Besu's transaction pool has no per-transaction encoded-size cap, causing peer clients to penalize or disconnect nodes that relay oversized transactions</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-h552-3fxr-chmx">GHSA-h552-3fxr-chmx</a></td><td><span class="sev sev-low">low</span></td><td>2026-10-02</td><td>&lt;= 26.8.0</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Snap-sync storage-range count amplification: a tiny returned slot hash yields an unbounded child-range count, leading to OOM or sync-worker crash</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-pr92-c4mc-x48r">GHSA-pr92-c4mc-x48r</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>`P256VerifyPrecompiledContract.computePrecompile` (the EIP-7951 precompile that becomes mainnet-active in Osaka) writes to `System.err` directly via `System.err.println(...)` in its catch-all error handler. The handler runs on the EVM transaction-pro</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-h594-ww62-rcxv">GHSA-h594-ww62-rcxv</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Pre-authentication discovery-packet handling flaw allows remote unauthenticated log-amplification denial of service (discv4 UDP).</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-xg9p-226c-vxvw">GHSA-xg9p-226c-vxvw</a></td><td><span class="sev sev-high">high</span></td><td>2026-10-02</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Bonsai parallel block processor retains transaction futures after block rejection, causing unbounded memory growth and node outage</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-8j3g-67qm-7rqp">GHSA-8j3g-67qm-7rqp</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-07</td><td>&lt;= 26.8.1</td><td class="num">26.9.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>snap-sync isValidRangeProof accepts a non-empty range as empty when the full subtrie is supplied as proof</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-qfmh-cxw4-9h66">GHSA-qfmh-cxw4-9h66</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-07</td><td>&lt;= 26.8.1</td><td class="num">26.9.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>debug_traceTransaction and trace_* RPC methods missing server-side EVM step cap — incomplete fix for GHSA-4776-8c3f-fx7g</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-g5j7-4r2x-rx9j">GHSA-g5j7-4r2x-rx9j</a></td><td><span class="sev sev-high">high</span></td><td>2026-10-08</td><td>&lt;= 26.8.1</td><td class="num">26.9.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>A permissionless non-validator peer can halt QBFT finality through pre-authorization proposal decoding</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-m886-r6ch-pjvr">GHSA-m886-r6ch-pjvr</a></td><td><span class="sev sev-high">high</span></td><td>2026-10-13</td><td>&lt;= 26.8.0</td><td class="num">26.8.1</td><td>-</td><td>org.hyperledger.besu:besu</td><td>QBFT/IBFT2 message decode performs unbounded eager signature recovery before the validator check, letting any peer stall the consensus thread (DoS)</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-4h4f-925g-8h9p">GHSA-4h4f-925g-8h9p</a></td><td><span class="sev sev-high">high</span></td><td>2026-10-14</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>EIP-7702 and sender signature recovery skips the secp256k1 curve-order bound, so native and BouncyCastle backends recover different authorities (consensus split)</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-cgvq-9xfq-c54j">GHSA-cgvq-9xfq-c54j</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-14</td><td>&lt;= 26.7.1</td><td class="num">26.8.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>Besu accepts RLP-wrapped typed transactions in ExecutionPayload block bodies, causing a client-line consensus split</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-x2jm-6mc4-8g78">GHSA-x2jm-6mc4-8g78</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-10-29</td><td>&lt;= 26.9.0</td><td class="num">26.10.0</td><td>-</td><td>org.hyperledger.besu:besu</td><td>QBFT/IBFT validator forgets its prepared certificate when the round advances by any route other than its own timer, weakening the quorum-intersection argument</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-hhgq-3gvc-4jhp">GHSA-hhgq-3gvc-4jhp</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-11-10</td><td>&lt;= 26.10.1</td><td class="num">26.10.2</td><td>-</td><td>org.hyperledger.besu:besu</td><td>QBFT RoundChange executes the piggybacked block before the free hash check, letting a non-validator replay one captured signature with substituted blocks</td></tr>
+<tr><td><a href="https://github.com/besu-eth/besu/security/advisories/GHSA-6pcq-hcgg-5q76">GHSA-6pcq-hcgg-5q76</a></td><td><span class="sev sev-medium">medium</span></td><td>2026-11-10</td><td>&lt;= 26.10.1</td><td class="num">26.10.2</td><td>-</td><td>org.hyperledger.besu:besu</td><td>IBFT Accepts Oversized Base Fees That Can Stop Block Production</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="releases">
+<h2>Advisories per release</h2>
+<div class="scrollx">
+<table>
+<caption>All 178 GitHub release tags. The count is the number of repository advisories whose range contains the tag and whose first patched version is higher than the tag (or that have no patched version). A beta tag counts as lower than its release, the same as an RC tag. The tag 23.10.3-hotfix counts as 23.10.3.</caption>
+<thead><tr><th>Release</th><th>Published</th><th>Advisories</th></tr></thead>
+<tbody>
+<tr><td>1.2.4</td><td>2019-09-24</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.3.0-RC1</td><td>2019-09-30</td><td class="num">36</td></tr>
+<tr><td>1.3.0</td><td>2019-10-03</td><td class="num">36</td></tr>
+<tr><td>1.3.1</td><td>2019-10-15</td><td class="num">36</td></tr>
+<tr><td>1.3.2</td><td>2019-10-22</td><td class="num">36</td></tr>
+<tr><td>1.3.3</td><td>2019-11-06</td><td class="num">36</td></tr>
+<tr><td>1.3.4</td><td>2019-11-06</td><td class="num">36</td></tr>
+<tr><td>1.3.5</td><td>2019-11-20</td><td class="num">36</td></tr>
+<tr><td>1.3.6</td><td>2019-12-04</td><td class="num">36</td></tr>
+<tr><td>1.3.7</td><td>2019-12-14</td><td class="num">36</td></tr>
+<tr><td>1.3.8</td><td>2019-12-19</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.0-beta1</td><td>2020-01-15</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.0-beta2</td><td>2020-01-21</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.0-beta3</td><td>2020-01-31</td><td class="num">36</td></tr>
+<tr><td>1.3.9</td><td>2020-02-07</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.0-RC1</td><td>2020-02-13</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.0-RC2</td><td>2020-02-20</td><td class="num">36</td></tr>
+<tr><td>1.4.0</td><td>2020-02-27</td><td class="num">36</td></tr>
+<tr><td>1.4.1</td><td>2020-03-12</td><td class="num">36</td></tr>
+<tr><td>1.4.2</td><td>2020-03-25</td><td class="num">36</td></tr>
+<tr><td>1.4.3</td><td>2020-04-08</td><td class="num">36</td></tr>
+<tr><td>1.4.4</td><td>2020-04-22</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.5-RC1</td><td>2020-05-08</td><td class="num">36</td></tr>
+<tr><td>1.4.5</td><td>2020-05-21</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.6-RC1</td><td>2020-05-28</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.4.6-RC2</td><td>2020-06-02</td><td class="num">36</td></tr>
+<tr><td>1.4.6</td><td>2020-06-15</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.5.0-RC1</td><td>2020-06-17</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.5.0-RC2</td><td>2020-06-30</td><td class="num">36</td></tr>
+<tr class="pre"><td>1.5.0-RC3</td><td>2020-07-09</td><td class="num">36</td></tr>
+<tr><td>1.5.0</td><td>2020-07-14</td><td class="num">35</td></tr>
+<tr><td>1.5.1</td><td>2020-07-28</td><td class="num">35</td></tr>
+<tr><td>1.5.2</td><td>2020-08-12</td><td class="num">35</td></tr>
+<tr><td>1.5.3</td><td>2020-08-26</td><td class="num">35</td></tr>
+<tr><td>1.5.4</td><td>2020-09-09</td><td class="num">35</td></tr>
+<tr><td>1.5.5</td><td>2020-09-23</td><td class="num">35</td></tr>
+<tr class="pre"><td>20.10.0-RC1</td><td>2020-10-08</td><td class="num">35</td></tr>
+<tr class="pre"><td>20.10.0-RC2</td><td>2020-10-21</td><td class="num">35</td></tr>
+<tr><td>20.10.0</td><td>2020-11-03</td><td class="num">35</td></tr>
+<tr><td>20.10.1</td><td>2020-11-18</td><td class="num">35</td></tr>
+<tr><td>20.10.2</td><td>2020-12-02</td><td class="num">35</td></tr>
+<tr><td>20.10.3</td><td>2020-12-16</td><td class="num">35</td></tr>
+<tr><td>20.10.4</td><td>2021-01-13</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.1.0-RC1</td><td>2021-01-27</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.1.0-RC2</td><td>2021-02-11</td><td class="num">35</td></tr>
+<tr><td>21.1.0</td><td>2021-02-24</td><td class="num">35</td></tr>
+<tr><td>21.1.1</td><td>2021-03-08</td><td class="num">35</td></tr>
+<tr><td>21.1.2</td><td>2021-03-15</td><td class="num">35</td></tr>
+<tr><td>21.1.3</td><td>2021-03-23</td><td class="num">35</td></tr>
+<tr><td>21.1.4</td><td>2021-04-08</td><td class="num">35</td></tr>
+<tr><td>21.1.5</td><td>2021-04-21</td><td class="num">35</td></tr>
+<tr><td>21.1.6</td><td>2021-05-19</td><td class="num">35</td></tr>
+<tr><td>21.1.7</td><td>2021-06-01</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.7.0-RC1</td><td>2021-06-15</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.7.0-RC2</td><td>2021-06-22</td><td class="num">35</td></tr>
+<tr><td>21.7.0</td><td>2021-07-08</td><td class="num">35</td></tr>
+<tr><td>21.7.1</td><td>2021-07-14</td><td class="num">35</td></tr>
+<tr><td>21.7.2</td><td>2021-08-04</td><td class="num">35</td></tr>
+<tr><td>21.7.3</td><td>2021-09-02</td><td class="num">35</td></tr>
+<tr><td>21.7.4</td><td>2021-09-16</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.10.0-RC1</td><td>2021-10-04</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.10.0-RC2</td><td>2021-10-12</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.10.0-RC3</td><td>2021-10-15</td><td class="num">35</td></tr>
+<tr class="pre"><td>21.10.0-RC4</td><td>2021-10-28</td><td class="num">35</td></tr>
+<tr><td>21.10.0</td><td>2021-11-01</td><td class="num">36</td></tr>
+<tr><td>21.10.1</td><td>2021-11-09</td><td class="num">36</td></tr>
+<tr><td>21.10.2</td><td>2021-11-15</td><td class="num">35</td></tr>
+<tr><td>21.10.3</td><td>2021-12-10</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.1.0-RC1</td><td>2021-12-16</td><td class="num">35</td></tr>
+<tr><td>21.10.4</td><td>2021-12-17</td><td class="num">35</td></tr>
+<tr><td>21.10.5</td><td>2021-12-19</td><td class="num">35</td></tr>
+<tr><td>21.10.6</td><td>2022-01-04</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.1.0-RC2</td><td>2022-01-06</td><td class="num">35</td></tr>
+<tr><td>21.10.7</td><td>2022-01-14</td><td class="num">35</td></tr>
+<tr><td>21.10.8</td><td>2022-01-17</td><td class="num">35</td></tr>
+<tr><td>21.10.9</td><td>2022-01-19</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.1.0-RC3</td><td>2022-01-26</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.1.0-RC4</td><td>2022-01-31</td><td class="num">35</td></tr>
+<tr><td>22.1.0</td><td>2022-02-16</td><td class="num">35</td></tr>
+<tr><td>22.1.1</td><td>2022-02-25</td><td class="num">35</td></tr>
+<tr><td>22.1.2</td><td>2022-03-16</td><td class="num">35</td></tr>
+<tr><td>22.1.3</td><td>2022-03-31</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.4.0-RC1</td><td>2022-04-04</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.4.0-RC2</td><td>2022-04-28</td><td class="num">36</td></tr>
+<tr><td>22.4.0</td><td>2022-05-04</td><td class="num">36</td></tr>
+<tr><td>22.4.1</td><td>2022-05-20</td><td class="num">36</td></tr>
+<tr><td>22.4.2</td><td>2022-05-27</td><td class="num">36</td></tr>
+<tr><td>22.4.3</td><td>2022-06-16</td><td class="num">36</td></tr>
+<tr><td>22.7.0-RC1</td><td>2022-07-06</td><td class="num">36</td></tr>
+<tr><td>22.4.4</td><td>2022-07-08</td><td class="num">36</td></tr>
+<tr class="pre"><td>22.7.0-RC2</td><td>2022-07-20</td><td class="num">36</td></tr>
+<tr class="pre"><td>22.7.0-RC3</td><td>2022-07-27</td><td class="num">36</td></tr>
+<tr><td>22.7.0</td><td>2022-08-03</td><td class="num">36</td></tr>
+<tr><td>22.7.1</td><td>2022-08-22</td><td class="num">35</td></tr>
+<tr><td>22.7.2</td><td>2022-09-07</td><td class="num">35</td></tr>
+<tr><td>22.7.3</td><td>2022-09-23</td><td class="num">35</td></tr>
+<tr><td>22.7.4</td><td>2022-09-26</td><td class="num">35</td></tr>
+<tr><td>22.7.5</td><td>2022-10-05</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.10.0-RC1</td><td>2022-10-07</td><td class="num">35</td></tr>
+<tr><td>22.7.6</td><td>2022-10-07</td><td class="num">35</td></tr>
+<tr><td>22.7.7</td><td>2022-10-19</td><td class="num">35</td></tr>
+<tr class="pre"><td>22.10.0-RC2</td><td>2022-10-19</td><td class="num">35</td></tr>
+<tr><td>22.10.0</td><td>2022-11-02</td><td class="num">35</td></tr>
+<tr><td>22.10.1</td><td>2022-12-01</td><td class="num">35</td></tr>
+<tr><td>22.10.2</td><td>2022-12-03</td><td class="num">35</td></tr>
+<tr><td>22.10.3</td><td>2022-12-14</td><td class="num">35</td></tr>
+<tr class="pre"><td>23.1.0-BETA</td><td>2022-12-29</td><td class="num">35</td></tr>
+<tr class="pre"><td>23.1.0-RC1</td><td>2023-01-12</td><td class="num">35</td></tr>
+<tr><td>23.1.0</td><td>2023-02-17</td><td class="num">35</td></tr>
+<tr class="pre"><td>23.1.1-RC1</td><td>2023-02-20</td><td class="num">35</td></tr>
+<tr><td>23.1.1</td><td>2023-03-07</td><td class="num">35</td></tr>
+<tr><td>23.1.2</td><td>2023-03-22</td><td class="num">35</td></tr>
+<tr><td>23.1.3</td><td>2023-04-15</td><td class="num">35</td></tr>
+<tr><td>23.4.0</td><td>2023-05-04</td><td class="num">35</td></tr>
+<tr><td>23.4.1</td><td>2023-05-31</td><td class="num">35</td></tr>
+<tr><td>23.4.4</td><td>2023-06-29</td><td class="num">35</td></tr>
+<tr class="pre"><td>23.7.0</td><td>2023-08-21</td><td class="num">35</td></tr>
+<tr><td>23.7.1</td><td>2023-08-21</td><td class="num">35</td></tr>
+<tr><td>23.7.2</td><td>2023-09-05</td><td class="num">35</td></tr>
+<tr><td>23.7.3</td><td>2023-09-27</td><td class="num">35</td></tr>
+<tr><td>23.10.0</td><td>2023-10-10</td><td class="num">35</td></tr>
+<tr><td>23.10.1</td><td>2023-10-26</td><td class="num">35</td></tr>
+<tr><td>23.10.2</td><td>2023-11-15</td><td class="num">35</td></tr>
+<tr><td>23.10.3</td><td>2024-01-06</td><td class="num">35</td></tr>
+<tr><td>23.10.3-hotfix</td><td>2024-01-07</td><td class="num">35</td></tr>
+<tr><td>24.1.0</td><td>2024-01-10</td><td class="num">35</td></tr>
+<tr><td>24.1.1</td><td>2024-01-26</td><td class="num">35</td></tr>
+<tr><td>24.1.2</td><td>2024-02-14</td><td class="num">35</td></tr>
+<tr><td>24.3.0</td><td>2024-03-07</td><td class="num">35</td></tr>
+<tr class="pre"><td>24.3.2</td><td>2024-04-11</td><td class="num">35</td></tr>
+<tr><td>24.3.3</td><td>2024-04-11</td><td class="num">35</td></tr>
+<tr class="pre"><td>24.5.0</td><td>2024-05-13</td><td class="num">35</td></tr>
+<tr><td>24.5.1</td><td>2024-05-14</td><td class="num">35</td></tr>
+<tr><td>24.5.2</td><td>2024-05-27</td><td class="num">36</td></tr>
+<tr><td>24.5.4</td><td>2024-06-12</td><td class="num">36</td></tr>
+<tr><td>24.6.0</td><td>2024-06-14</td><td class="num">36</td></tr>
+<tr><td>24.7.0</td><td>2024-07-11</td><td class="num">36</td></tr>
+<tr><td>24.7.1</td><td>2024-08-01</td><td class="num">36</td></tr>
+<tr><td>24.8.0</td><td>2024-08-19</td><td class="num">36</td></tr>
+<tr><td>24.9.0</td><td>2024-09-10</td><td class="num">36</td></tr>
+<tr><td>24.9.1</td><td>2024-09-16</td><td class="num">36</td></tr>
+<tr><td>24.10.0</td><td>2024-10-17</td><td class="num">36</td></tr>
+<tr><td>24.12.0</td><td>2024-12-12</td><td class="num">36</td></tr>
+<tr><td>24.12.1</td><td>2024-12-13</td><td class="num">36</td></tr>
+<tr><td>24.12.2</td><td>2024-12-16</td><td class="num">36</td></tr>
+<tr><td>25.1.0</td><td>2025-01-23</td><td class="num">36</td></tr>
+<tr><td>25.2.0</td><td>2025-02-12</td><td class="num">36</td></tr>
+<tr><td>25.2.1</td><td>2025-02-25</td><td class="num">36</td></tr>
+<tr><td>25.2.2</td><td>2025-03-05</td><td class="num">36</td></tr>
+<tr><td>25.3.0</td><td>2025-03-18</td><td class="num">36</td></tr>
+<tr><td>25.4.0</td><td>2025-04-08</td><td class="num">36</td></tr>
+<tr><td>25.4.1</td><td>2025-04-16</td><td class="num">36</td></tr>
+<tr><td>25.5.0</td><td>2025-05-15</td><td class="num">36</td></tr>
+<tr class="pre"><td>25.6.0-RC1</td><td>2025-05-30</td><td class="num">36</td></tr>
+<tr><td>25.6.0</td><td>2025-06-04</td><td class="num">36</td></tr>
+<tr><td>25.7.0</td><td>2025-07-03</td><td class="num">37</td></tr>
+<tr><td>25.8.0</td><td>2025-08-29</td><td class="num">37</td></tr>
+<tr><td>25.9.0</td><td>2025-09-24</td><td class="num">37</td></tr>
+<tr class="pre"><td>25.10.0-RC1</td><td>2025-10-01</td><td class="num">37</td></tr>
+<tr class="pre"><td>25.10.0-RC2</td><td>2025-10-03</td><td class="num">37</td></tr>
+<tr><td>25.10.0</td><td>2025-10-16</td><td class="num">37</td></tr>
+<tr><td>25.11.0</td><td>2025-11-05</td><td class="num">37</td></tr>
+<tr><td>25.12.0</td><td>2025-12-12</td><td class="num">37</td></tr>
+<tr><td>26.1.0</td><td>2026-02-03</td><td class="num">37</td></tr>
+<tr><td>26.2.0</td><td>2026-03-05</td><td class="num">37</td></tr>
+<tr><td>26.4.0</td><td>2026-04-22</td><td class="num">37</td></tr>
+<tr><td>26.5.0</td><td>2026-05-12</td><td class="num">37</td></tr>
+<tr><td>26.6.0</td><td>2026-06-04</td><td class="num">36</td></tr>
+<tr><td>26.6.1</td><td>2026-06-17</td><td class="num">36</td></tr>
+<tr><td>26.7.0</td><td>2026-07-13</td><td class="num">36</td></tr>
+<tr><td>26.7.1</td><td>2026-07-27</td><td class="num">28</td></tr>
+<tr><td>26.8.0</td><td>2026-08-19</td><td class="num">16</td></tr>
+<tr><td>26.8.1</td><td>2026-09-01</td><td class="num">7</td></tr>
+<tr><td>26.9.0</td><td>2026-09-25</td><td class="num">4</td></tr>
+<tr><td>26.10.0</td><td>2026-10-16</td><td class="num">3</td></tr>
+<tr><td>26.10.1</td><td>2026-10-22</td><td class="num">3</td></tr>
+<tr><td>26.10.2</td><td>2026-10-26</td><td class="num">1</td></tr>
+<tr><td>26.11.0</td><td>2026-11-02</td><td class="num">1</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="ladder">
+<h2>Fix ladder</h2>
+<div class="scrollx">
+<table>
+<caption>Each release that is the first patched version of at least one advisory. GHSA-v5gq-r843-8f73 has no patched version and is not in this table.</caption>
+<thead><tr><th>First patched in</th><th>Advisories</th><th>Maintainer severity</th><th>Advisory ids</th></tr></thead>
+<tbody>
+<tr><td class="num">1.5.0</td><td class="num">1</td><td>1 low</td><td>GHSA-qgfj-mjpc-7w3q</td></tr>
+<tr><td class="num">21.10.2</td><td class="num">1</td><td>1 high</td><td>GHSA-7pg2-p5vj-xp5h</td></tr>
+<tr><td class="num">22.7.1</td><td class="num">1</td><td>1 critical</td><td>GHSA-4456-w38r-m53x</td></tr>
+<tr><td class="num">26.6.0</td><td class="num">1</td><td>1 high</td><td>GHSA-pmrq-5v5f-x6mf</td></tr>
+<tr><td class="num">26.7.1</td><td class="num">8</td><td>3 high, 4 medium, 1 low</td><td>GHSA-65m7-wvhv-9gch, GHSA-ffqr-pj4h-xq37, GHSA-j2cm-8hc2-6975, GHSA-j2j5-x2rr-cv75, GHSA-m2pj-j62h-7jwm, GHSA-mqqm-3pp2-ff8j, GHSA-qhrf-865g-38rh, GHSA-vff7-xxjc-rccp</td></tr>
+<tr><td class="num">26.8.0</td><td class="num">12</td><td>4 high, 8 medium</td><td>GHSA-23rh-rrqg-wq82, GHSA-4776-8c3f-fx7g, GHSA-4h4f-925g-8h9p, GHSA-6r9q-wjp4-34gh, GHSA-8g2r-qvch-4c9j, GHSA-9w9r-w3rf-j6vj, GHSA-cgvq-9xfq-c54j, GHSA-h594-ww62-rcxv, GHSA-pcv4-pxhv-99m7, GHSA-pr92-c4mc-x48r, GHSA-xg9p-226c-vxvw, GHSA-xw6x-9526-6w9r</td></tr>
+<tr><td class="num">26.8.1</td><td class="num">9</td><td>5 high, 2 medium, 2 low</td><td>GHSA-f429-4669-7rpx, GHSA-g499-x5x3-8gjj, GHSA-h552-3fxr-chmx, GHSA-hmg2-5mmq-gv7c, GHSA-jxwx-rxf9-pg2g, GHSA-m886-r6ch-pjvr, GHSA-p4h2-gvh4-pv6j, GHSA-p6f8-q9mp-7mj9, GHSA-rw6m-h55m-hggm</td></tr>
+<tr><td class="num">26.9.0</td><td class="num">3</td><td>1 high, 2 medium</td><td>GHSA-8j3g-67qm-7rqp, GHSA-g5j7-4r2x-rx9j, GHSA-qfmh-cxw4-9h66</td></tr>
+<tr><td class="num">26.10.0</td><td class="num">1</td><td>1 medium</td><td>GHSA-x2jm-6mc4-8g78</td></tr>
+<tr><td class="num">26.10.2</td><td class="num">2</td><td>2 medium</td><td>GHSA-6pcq-hcgg-5q76, GHSA-hhgq-3gvc-4jhp</td></tr>
+</tbody>
+</table>
+<p>The largest batch (12) was fixed in 26.8.0. For each release tag before 26.8.1 the lookup lists at least 16 advisories. For the latest release, 26.11.0, it lists 1 advisory (GHSA-v5gq-r843-8f73, no patched version).</p>
+</section>
+
+<section id="unparsed">
+<h2>Version lists and the range all</h2>
+<p>Three advisories do not use a comparison range such as <code>&lt;= 26.7.1</code>. The lookup reads a comma list as a list of exact versions, not as range clauses.</p>
+<ul>
+<li>GHSA-4456-w38r-m53x lists eleven exact versions: 22.4.0-RC2, 22.4.0 to 22.4.4, 22.7.0-RC1 to 22.7.0-RC4 and 22.7.0. 22.4.0-RC1 is not in the list. The advisory says: &quot;Version 22.7.1 contains a fix, ensuring that excess gas will not be allocated to inner transaction calls and correcting the excess gas errors.&quot; and &quot;Reverting to version 22.1.3 or earlier will prevent incorrect execution.&quot;</li>
+<li>GHSA-7pg2-p5vj-xp5h lists 21.10.0 and 21.10.1 exactly.</li>
+<li>GHSA-v5gq-r843-8f73 has the range <code>all</code> and no patched version. Its package name is <code>rlpx</code> and its title says &quot;(Case for private network)&quot;. The advisory says: &quot;This is a known limitation of the current RLPx specification&quot; and &quot;No Ethereum client has shipped a fix to date, as doing so would require a coordinated cross-client protocol change.&quot; Its description names CVE-2015-20112; the CVE field of the record is empty, so the CVE column shows a dash. The lookup lists it for each version.</li>
+</ul>
+</section>
+
+<section id="range-notes">
+<h2>Where the range and the fix disagree</h2>
+<p>Three advisories have a published range that does not agree with their own first patched version. The lookup counts a version as affected only when the version is in the range and lower than the first patched version.</p>
+<ul>
+<li>GHSA-p4h2-gvh4-pv6j has the range <code>&gt;= 24.5.2</code> with no upper bound, and the first patched version 26.8.1. The advisory says: &quot;Fixed in Besu 26.8.1.&quot; The lookup lists it for versions from 24.5.2 up to, but not including, 26.8.1.</li>
+<li>GHSA-pmrq-5v5f-x6mf has the range <code>&lt;= 26.6.0</code> and the first patched version 26.6.0. The lookup lists it only for versions lower than 26.6.0.</li>
+<li>GHSA-qgfj-mjpc-7w3q has the range <code>&lt;= 1.5.0</code> and the first patched version 1.5.0. The lookup lists it only for versions lower than 1.5.0.</li>
+</ul>
+</section>
+
+<section id="coverage">
+<h2>Source coverage</h2>
+<p>The page is built from the 40 repository security advisories of besu-eth/besu. On 2026-11-16 the GitHub global advisory database returned 0 records for the Maven package org.hyperledger.besu:besu and 1 record for org.hyperledger.besu:evm, GHSA-4456-w38r-m53x. OSV returned the same counts, 0 and 1. The global record and OSV give the range <code>&gt;= 22.4.0-RC1, &lt; 22.7.1</code>; the repository record lists eleven versions from 22.4.0-RC2. The other 39 advisories are in the repository feed only. A dependency scanner that matches Maven packages only against the global database or OSV cannot report them from those sources.</p>
+<p>Besu's SECURITY.md says: &quot;We do not publish vulnerability details before a fix is available in a released version.&quot; The 26.10.0 entry of CHANGELOG.md says: &quot;This release contains security fixes. Operators are advised to upgrade promptly.&quot; 26.10.0 was published on 2026-10-16. The advisory that it first patched, GHSA-x2jm-6mc4-8g78, was published on 2026-10-29. 26.10.2 was published on 2026-10-26, and the two advisories that it first patched were published on 2026-11-10.</p>
+</section>
+
+<section id="advice">
+<h2>If you run a node</h2>
+<p>Look up your version above. An upgrade to the highest first patched version in your result puts the node at or above the first patched version of each listed advisory that has a fix. Look up that release too, because later advisories can list it: the lookup lists at least 16 advisories for each release tag before 26.8.1, 26.8.0 is the first patched version of the largest batch (12), and the lookup still lists 7 advisories for 26.8.1. For the latest release, 26.11.0, it lists none of the 39 advisories that have a patched version. The lookup takes release numbers and RC tags; beta and hotfix tags are counted in the release table only.</p>
+</section>
+
+<section id="limits">
+<h2>Limitations</h2>
+<p>Counts come from the advisory metadata as published, not from a test of each release. The sources were fetched on 2026-11-16 at 08:42 UTC. Severity is the maintainer severity; 5 of the 40 records have a CVSS vector. The tables list published advisories only. A fix can ship before its advisory, so a low count does not prove that a release is safe.</p>
+<p>Related: <a href="/geth-vulnerabilities-by-version.html">Geth vulnerabilities by version</a>, <a href="/solidity-compiler-bugs-by-version.html">Solidity compiler bugs by version</a>, <a href="/vyper-compiler-bugs-by-version.html">Vyper compiler bugs by version</a>, <a href="/openzeppelin-contracts-vulnerabilities-by-version.html">OpenZeppelin Contracts vulnerabilities by version</a>.</p>
+</section>
+
+<footer>SCAN THE CHAIN &middot; <a href="/">OVERVIEW</a> &middot; <a href="about.html">ABOUT</a> &middot; <a href="bug-bounty-roi-calculator.html">ROI CALC</a></footer></div>
+
+<script id="besu-data" type="application/json" data-fetched="2026-11-16T08:42:07Z">[{"ghsa": "GHSA-m886-r6ch-pjvr", "ranges": ["<= 26.8.0"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-4h4f-925g-8h9p", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-cgvq-9xfq-c54j", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-x2jm-6mc4-8g78", "ranges": ["<= 26.9.0"], "patched": ["26.10.0"], "firstPatched": "26.10.0"}, {"ghsa": "GHSA-hhgq-3gvc-4jhp", "ranges": ["<= 26.10.1"], "patched": ["26.10.2"], "firstPatched": "26.10.2"}, {"ghsa": "GHSA-6pcq-hcgg-5q76", "ranges": ["<= 26.10.1"], "patched": ["26.10.2"], "firstPatched": "26.10.2"}, {"ghsa": "GHSA-qfmh-cxw4-9h66", "ranges": ["<= 26.8.1"], "patched": ["26.9.0"], "firstPatched": "26.9.0"}, {"ghsa": "GHSA-g5j7-4r2x-rx9j", "ranges": ["<= 26.8.1"], "patched": ["26.9.0"], "firstPatched": "26.9.0"}, {"ghsa": "GHSA-8j3g-67qm-7rqp", "ranges": ["<= 26.8.1"], "patched": ["26.9.0"], "firstPatched": "26.9.0"}, {"ghsa": "GHSA-p4h2-gvh4-pv6j", "ranges": [">= 24.5.2"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-jxwx-rxf9-pg2g", "ranges": ["< 26.8.1"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-f429-4669-7rpx", "ranges": ["< 26.8.1"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-hmg2-5mmq-gv7c", "ranges": [">= 25.7.0, < 26.8.1"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-g499-x5x3-8gjj", "ranges": ["<= 26.8.0"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-p6f8-q9mp-7mj9", "ranges": ["< 26.8.1"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-xw6x-9526-6w9r", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-xg9p-226c-vxvw", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-rw6m-h55m-hggm", "ranges": ["<= 26.8.0"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-6r9q-wjp4-34gh", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-8g2r-qvch-4c9j", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-pcv4-pxhv-99m7", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-h552-3fxr-chmx", "ranges": ["<= 26.8.0"], "patched": ["26.8.1"], "firstPatched": "26.8.1"}, {"ghsa": "GHSA-qhrf-865g-38rh", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-j2cm-8hc2-6975", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-65m7-wvhv-9gch", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-m2pj-j62h-7jwm", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-ffqr-pj4h-xq37", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-j2j5-x2rr-cv75", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-mqqm-3pp2-ff8j", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-h594-ww62-rcxv", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-4776-8c3f-fx7g", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-pr92-c4mc-x48r", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-vff7-xxjc-rccp", "ranges": ["< 26.7.1"], "patched": ["26.7.1"], "firstPatched": "26.7.1"}, {"ghsa": "GHSA-pmrq-5v5f-x6mf", "ranges": ["<= 26.6.0"], "patched": ["26.6.0"], "firstPatched": "26.6.0"}, {"ghsa": "GHSA-23rh-rrqg-wq82", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-9w9r-w3rf-j6vj", "ranges": ["<= 26.7.1"], "patched": ["26.8.0"], "firstPatched": "26.8.0"}, {"ghsa": "GHSA-v5gq-r843-8f73", "ranges": ["all"], "patched": [null], "firstPatched": ""}, {"ghsa": "GHSA-4456-w38r-m53x", "ranges": ["22.4.0-RC2,22.4.0,22.4.1,22.4.2,22.4.3,22.4.4,22.7.0,22.7.0-RC1,22.7.0-RC2,22.7.0-RC3,22.7.0-RC4"], "patched": ["22.7.1"], "firstPatched": "22.7.1"}, {"ghsa": "GHSA-7pg2-p5vj-xp5h", "ranges": ["21.10.0,21.10.1"], "patched": ["21.10.2"], "firstPatched": "21.10.2"}, {"ghsa": "GHSA-qgfj-mjpc-7w3q", "ranges": ["<= 1.5.0"], "patched": ["1.5.0"], "firstPatched": "1.5.0"}]</script>
+<script>
+function besuParse(input){
+  var s=String(input==null?'':input).trim();
+  if(s.slice(0,1)==='v'||s.slice(0,1)==='V') s=s.slice(1).trim();
+  var m=s.match(/^(\d+\.\d+\.\d+)(?:-RC(\d+))?$/i);
+  if(!m) return null;
+  var nums=m[1].split('.').map(Number);
+  if(!nums.every(Number.isFinite)) return null;
+  var rc=(m[2]!==undefined)?+m[2]:1000000000;
+  return {v:nums,rc:rc};
+}
+function besuCmp(a,b){
+  for(var i=0;i<Math.max(a.v.length,b.v.length);i++){
+    var x=a.v[i]||0, y=b.v[i]||0;
+    if(x!==y) return x-y;
+  }
+  return a.rc===b.rc?0:(a.rc<b.rc?-1:1);
+}
+function besuInRange(v,rng){
+  rng=rng.trim();
+  if(rng.toLowerCase()==='all') return true;
+  if(!/[<>=]/.test(rng)){
+    return rng.split(',').some(function(x){return besuCmp(v,besuParse(x))===0;});
+  }
+  return rng.split(',').every(function(c){
+    c=c.trim();
+    var m=c.match(/^(<=|>=|<|>|=)\s*(.+)$/);
+    if(!m) return false;
+    var w=besuParse(m[2]);
+    if(w===null) return false;
+    var r=besuCmp(v,w);
+    return {'<':r<0,'<=':r<=0,'>':r>0,'>=':r>=0,'=':r===0}[m[1]];
+  });
+}
+function besuLookup(input){
+  var v=besuParse(input); if(v===null) return null;
+  var G=JSON.parse(document.getElementById('besu-data').textContent);
+  var hits=[];
+  for(var i=0;i<G.length;i++){
+    var a=G[i], hit=false;
+    for(var j=0;j<a.ranges.length;j++){
+      if(!besuInRange(v,a.ranges[j])) continue;
+      var p=a.patched[j]===null?null:besuParse(a.patched[j]);
+      if(p!==null && !(besuCmp(v,p)<0)) continue;
+      hit=true; break;
+    }
+    if(hit) hits.push(a);
+  }
+  return hits.sort(function(x,y){return x.ghsa<y.ghsa?-1:x.ghsa>y.ghsa?1:0;});
+}
+(function(){
+  var el=document.getElementById('besu-lookup-result');
+  var btn=document.getElementById('besu-lookup-go');
+  var inp=document.getElementById('besu-version');
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function show(){
+    var raw=inp.value;
+    var v=besuParse(raw);
+    if(v===null){ el.innerHTML='Not a Besu version. Enter three numbers such as 26.8.0, with an optional v prefix or an RC suffix such as 22.7.0-RC1. Beta and hotfix tags are in the release table below.'; return; }
+    var hits=besuLookup(raw);
+    if(hits.length===0){ el.innerHTML=esc(raw)+': no repository advisory affects this version.'; return; }
+    var rows=hits.map(function(a){ return '<li>'+a.ghsa+', first patched '+(a.firstPatched||'none listed')+'</li>'; }).join('');
+    el.innerHTML=esc(raw)+': '+hits.length+' advisor'+(hits.length===1?'y affects':'ies affect')+' this version.<ul>'+rows+'</ul>Published repository advisories only. A fix can ship before its advisory.';
+  }
+  btn.addEventListener('click',show);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')show();});
+  inp.addEventListener('input',function(){el.innerHTML='';});
+})();
+</script>
+</body>
+</html>
